@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Penilaian Mahasiswa</title>
+</head>
+<body>
+
+    <h2>Form Penilaian Mahasiswa</h2>
+
+    <label>Nama Mahasiswa:</label><br>
+    <input type="text" id="nama" placeholder="Masukkan nama mahasiswa">
+    <br><br>
+
+    <label>Nilai Mahasiswa:</label><br>
+    <input type="number" id="nilai" placeholder="Masukkan nilai (0-100)">
+    <br><br>
+
+    <button id="proses">Proses Nilai</button>
+
+    <h3>Hasil Penilaian:</h3>
+
+    <ul id="hasil"></ul>
+
+    <script>
+
+        // Function untuk menentukan status kelulusan
+        function cekKelulusan(nilai) {
+            if (nilai >= 60) {
+                return "Lulus";
+            } else {
+                return "Tidak Lulus";
+            }
+        }
+
+        // Mengambil elemen HTML
+        const nama = document.getElementById("nama");
+        const nilai = document.getElementById("nilai");
+        const hasil = document.getElementById("hasil");
+        const tombol = document.getElementById("proses");
+
+        // Event ketika tombol diklik
+        tombol.addEventListener("click", function() {
+
+            const namaMahasiswa = nama.value.trim();
+            const nilaiMahasiswa = nilai.value.trim();
+
+            // Validasi nama
+            if (namaMahasiswa === "") {
+                alert("Nama wajib diisi!");
+                return;
+            }
+
+            // Validasi nilai kosong
+            if (nilaiMahasiswa === "") {
+                alert("Nilai wajib diisi!");
+                return;
+            }
+
+            const angkaNilai = Number(nilaiMahasiswa);
+
+            // Validasi nilai harus 0-100
+            if (!Number.isFinite(angkaNilai) ||
+                angkaNilai < 0 ||
+                angkaNilai > 100) {
+
+                alert("Nilai harus 0-100!");
+                return;
+            }
+
+            // Memanggil function
+            const status = cekKelulusan(angkaNilai);
+
+            // Membuat elemen daftar baru
+            const item = document.createElement("li");
+
+            // Menampilkan nama, nilai, dan status
+            item.textContent =
+                namaMahasiswa + " — " +
+                angkaNilai + " — " +
+                status;
+
+            // Menambahkan hasil tanpa menghapus data sebelumnya
+            hasil.appendChild(item);
+
+            // Mengosongkan input setelah diproses
+            nama.value = "";
+            nilai.value = "";
+
+            // Mengembalikan kursor ke input nama
+            nama.focus();
+
+        });
+
+    </script>
+
+</body>
+</html>
